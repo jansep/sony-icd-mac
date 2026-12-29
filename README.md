@@ -18,10 +18,12 @@ Tested with the **ICD-PX720**. Other Sony recorders that show up as "Sony IC Rec
 
 ## Requirements
 
-- macOS 14 or later on Apple silicon
-- [Homebrew](https://brew.sh) with libusb: `brew install libusb`
-- To build the app: Apple's command line tools (`xcode-select --install`). Full Xcode is not needed.
-- For the command-line tool: [uv](https://docs.astral.sh/uv/)
+- macOS 14 or later, on an Apple silicon **or Intel** Mac
+- To build the app: Apple's command line tools (`xcode-select --install`). Full Xcode is not
+  needed, and neither is Homebrew: the build script downloads libusb's source (checksum-pinned)
+  and builds it in.
+- For the command-line tool: [uv](https://docs.astral.sh/uv/) and libusb from
+  [Homebrew](https://brew.sh) (`brew install libusb`)
 
 ## Mac app
 
@@ -33,7 +35,9 @@ git clone https://github.com/jansep/sony-icd-mac.git && cd sony-icd-mac
 open ~/Applications/"IC Recorder.app"
 ```
 
-libusb is linked statically, so the built app runs without Homebrew installed.
+The app is a universal binary (Apple silicon + Intel) with libusb linked in, so a built copy
+runs on any Mac with macOS 14 or later. The first build takes a minute longer while libusb
+compiles; later builds reuse it from `macapp/.deps`.
 
 Open it and plug in the recorder: it connects by itself, lists the recordings per folder, downloads
 them (one, a selection, or all) with progress, and previews any recording in the built-in player,

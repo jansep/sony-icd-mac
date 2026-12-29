@@ -14,3 +14,6 @@ wheels/
 
 # partial downloads
 *.part
+
+# downloaded/built dependencies
+macapp/.deps/

@@ -6,12 +6,18 @@ final class ViewState: ObservableObject {
     @Published var scrub: Double?
 }
 
+/// Single-window utility: closing the window quits, so the app is never left running windowless.
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+}
+
 @main
 struct ICRecorderApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var model = AppModel()
 
     var body: some Scene {
-        WindowGroup("IC Recorder") {
+        Window("IC Recorder", id: "main") {
             ContentView()
                 .environmentObject(model)
                 .environmentObject(model.player)
